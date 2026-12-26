@@ -1,0 +1,623 @@
+{
+  "name": "us-bank-lending-standards",
+  "title": "US Bank Lending Standards and Loan Demand, Quarterly",
+  "description": "US banks reported falling demand for loans in the October 2026 survey, the weakest since January 2024, and home loans fell most. How strict banks are and how much people want to borrow, from the Federal Reserve's survey, every quarter since 1990.",
+  "keywords": [
+    "SLOOS",
+    "senior loan officer opinion survey",
+    "bank lending standards",
+    "loan demand",
+    "credit conditions",
+    "recession indicator",
+    "mortgage demand"
+  ],
+  "licenses": [
+    {
+      "name": "US-PD",
+      "title": "Public domain (Federal Reserve Board)",
+      "path": "https://www.federalreserve.gov/disclaimer.htm"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Federal Reserve Board: Senior Loan Officer Opinion Survey on Bank Lending Practices",
+      "path": "https://www.federalreserve.gov/data/sloos.htm"
+    }
+  ],
+  "upkeep": {
+    "mode": "living",
+    "refresh": "quarterly",
+    "maxLagDays": 170,
+    "workflow": ".github/workflows/update.yml",
+    "gate": {
+      "resources": {
+        "quarterly": {
+          "key": "survey",
+          "dateField": "survey",
+          "maxKeyLoss": 0
+        }
+      }
+    }
+  },
+  "status": "monitored",
+  "resources": [
+    {
+      "name": "quarterly",
+      "path": "data/quarterly.csv",
+      "title": "US bank lending standards and loan demand, by survey",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "survey"
+        ],
+        "fields": [
+          {
+            "name": "survey",
+            "type": "date",
+            "description": "First day of the quarter in which banks were asked. Answers cover the three months before."
+          },
+          {
+            "name": "tighter_all_loans",
+            "type": "number",
+            "description": "% of banks that made it harder to get all types of loan, weighted by how much banks have lent in each minus % that made it easier. Above zero: harder."
+          },
+          {
+            "name": "tighter_large_firms",
+            "type": "number",
+            "description": "% of banks that made it harder to get business loans to large and medium-sized firms (yearly sales of $50 million or more) minus % that made it easier. Above zero: harder."
+          },
+          {
+            "name": "tighter_small_firms",
+            "type": "number",
+            "description": "% of banks that made it harder to get business loans to small firms (yearly sales under $50 million) minus % that made it easier. Above zero: harder."
+          },
+          {
+            "name": "tighter_commercial_property",
+            "type": "number",
+            "description": "% of banks that made it harder to get loans on commercial property such as offices and shops minus % that made it easier. Above zero: harder. From October 2013."
+          },
+          {
+            "name": "tighter_construction",
+            "type": "number",
+            "description": "% of banks that made it harder to get loans for construction and land development minus % that made it easier. Above zero: harder. From October 2013."
+          },
+          {
+            "name": "tighter_mortgages",
+            "type": "number",
+            "description": "% of banks that made it harder to get standard home loans, the kind Fannie Mae and Freddie Mac can buy minus % that made it easier. Above zero: harder. From January 2015."
+          },
+          {
+            "name": "tighter_credit_cards",
+            "type": "number",
+            "description": "% of banks that made it harder to get credit cards minus % that made it easier. Above zero: harder. From January 1996."
+          },
+          {
+            "name": "tighter_car_loans",
+            "type": "number",
+            "description": "% of banks that made it harder to get car loans minus % that made it easier. Above zero: harder. From April 2011."
+          },
+          {
+            "name": "demand_all_loans",
+            "type": "number",
+            "description": "% of banks that saw more demand for all types of loan, weighted by how much banks have lent in each minus % that saw less. Below zero: less demand."
+          },
+          {
+            "name": "demand_large_firms",
+            "type": "number",
+            "description": "% of banks that saw more demand for business loans to large and medium-sized firms (yearly sales of $50 million or more) minus % that saw less. Below zero: less demand."
+          },
+          {
+            "name": "demand_small_firms",
+            "type": "number",
+            "description": "% of banks that saw more demand for business loans to small firms (yearly sales under $50 million) minus % that saw less. Below zero: less demand."
+          },
+          {
+            "name": "demand_commercial_property",
+            "type": "number",
+            "description": "% of banks that saw more demand for loans on commercial property such as offices and shops minus % that saw less. Below zero: less demand. From October 2013."
+          },
+          {
+            "name": "demand_construction",
+            "type": "number",
+            "description": "% of banks that saw more demand for loans for construction and land development minus % that saw less. Below zero: less demand. From October 2013."
+          },
+          {
+            "name": "demand_mortgages",
+            "type": "number",
+            "description": "% of banks that saw more demand for standard home loans, the kind Fannie Mae and Freddie Mac can buy minus % that saw less. Below zero: less demand. From January 2015."
+          },
+          {
+            "name": "demand_credit_cards",
+            "type": "number",
+            "description": "% of banks that saw more demand for credit cards minus % that saw less. Below zero: less demand. From April 2011."
+          },
+          {
+            "name": "demand_car_loans",
+            "type": "number",
+            "description": "% of banks that saw more demand for car loans minus % that saw less. Below zero: less demand. From April 2011."
+          }
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "demand",
+      "title": "Demand for loans at US banks fell in the October 2026 survey, the weakest reading since January 2024",
+      "description": "% of banks seeing more demand minus % seeing less, all types of loan, by survey since the end of 1991. Dark bars: demand fell. Each survey covers the three months before.",
+      "resources": [
+        "quarterly"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 330,
+        "transform": [
+          {
+            "calculate": "isDate(datum.survey) ? datum.survey : toDate(datum.survey + 'T00:00:00Z')",
+            "as": "d"
+          },
+          {
+            "calculate": "utcFormat(datum.d, '%Y-%m-%d')",
+            "as": "day"
+          },
+          {
+            "joinaggregate": [
+              {
+                "op": "max",
+                "field": "day",
+                "as": "last"
+              }
+            ]
+          }
+        ],
+        "layer": [
+          {
+            "transform": [
+              {
+                "filter": "isValid(datum.demand_all_loans) && datum.demand_all_loans !== ''"
+              },
+              {
+                "calculate": "toNumber(datum.demand_all_loans)",
+                "as": "v"
+              },
+              {
+                "calculate": "timeOffset('month', datum.d, 3)",
+                "as": "d2"
+              },
+              {
+                "calculate": "utcFormat(datum.d, '%B %Y')",
+                "as": "qn"
+              }
+            ],
+            "mark": {
+              "type": "rect"
+            },
+            "encoding": {
+              "x": {
+                "field": "d",
+                "type": "temporal",
+                "axis": {
+                  "title": "",
+                  "format": "%Y",
+                  "tickCount": 6,
+                  "grid": false
+                }
+              },
+              "x2": {
+                "field": "d2"
+              },
+              "y": {
+                "field": "v",
+                "type": "quantitative",
+                "axis": {
+                  "title": "More demand minus less, % of banks",
+                  "tickCount": 6,
+                  "format": "d"
+                },
+                "scale": {
+                  "zero": true,
+                  "nice": true
+                }
+              },
+              "y2": {
+                "datum": 0
+              },
+              "color": {
+                "condition": {
+                  "test": "datum.v < 0",
+                  "value": "#111827"
+                },
+                "value": "#b6bcc6"
+              },
+              "tooltip": [
+                {
+                  "field": "qn",
+                  "type": "nominal",
+                  "title": "Survey of"
+                },
+                {
+                  "field": "v",
+                  "type": "quantitative",
+                  "title": "More demand minus less, % of banks",
+                  "format": "+.0f"
+                }
+              ]
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.day == '2009-01-01'"
+              },
+              {
+                "calculate": "toNumber(datum.demand_all_loans)*(1)",
+                "as": "v"
+              },
+              {
+                "calculate": "'January 2009: ' + replace(format(datum.v,'+.0f'),'-','−')",
+                "as": "lab"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "fontSize": 13,
+              "fontWeight": 600,
+              "color": "#111827",
+              "align": "center",
+              "dx": 0,
+              "dy": 14
+            },
+            "encoding": {
+              "x": {
+                "field": "d",
+                "type": "temporal",
+                "axis": {
+                  "title": "",
+                  "format": "%Y",
+                  "tickCount": 6,
+                  "grid": false
+                }
+              },
+              "y": {
+                "field": "v",
+                "type": "quantitative",
+                "axis": {
+                  "title": "More demand minus less, % of banks",
+                  "tickCount": 6,
+                  "format": "d"
+                },
+                "scale": {
+                  "zero": true,
+                  "nice": true
+                }
+              },
+              "text": {
+                "field": "lab",
+                "type": "nominal"
+              }
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.day == datum.last"
+              },
+              {
+                "calculate": "toNumber(datum.demand_all_loans)*(1)",
+                "as": "v"
+              },
+              {
+                "calculate": "replace(format(datum.v,'+.0f'),'-','−')",
+                "as": "lab"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "fontSize": 13,
+              "fontWeight": 600,
+              "color": "#111827",
+              "align": "left",
+              "dx": 6
+            },
+            "encoding": {
+              "x": {
+                "field": "d",
+                "type": "temporal",
+                "axis": {
+                  "title": "",
+                  "format": "%Y",
+                  "tickCount": 6,
+                  "grid": false
+                }
+              },
+              "y": {
+                "field": "v",
+                "type": "quantitative",
+                "axis": {
+                  "title": "More demand minus less, % of banks",
+                  "tickCount": 6,
+                  "format": "d"
+                },
+                "scale": {
+                  "zero": true,
+                  "nice": true
+                }
+              },
+              "text": {
+                "field": "lab",
+                "type": "nominal"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "standards",
+      "title": "US banks have stopped making loans easier to get, after more than a year of loosening",
+      "description": "% of banks that became stricter minus % that eased, all types of loan, by survey since 1991. Dark bars: harder to borrow.",
+      "resources": [
+        "quarterly"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 330,
+        "transform": [
+          {
+            "calculate": "isDate(datum.survey) ? datum.survey : toDate(datum.survey + 'T00:00:00Z')",
+            "as": "d"
+          },
+          {
+            "calculate": "utcFormat(datum.d, '%Y-%m-%d')",
+            "as": "day"
+          },
+          {
+            "joinaggregate": [
+              {
+                "op": "max",
+                "field": "day",
+                "as": "last"
+              }
+            ]
+          }
+        ],
+        "layer": [
+          {
+            "transform": [
+              {
+                "filter": "isValid(datum.tighter_all_loans) && datum.tighter_all_loans !== ''"
+              },
+              {
+                "calculate": "toNumber(datum.tighter_all_loans)",
+                "as": "v"
+              },
+              {
+                "calculate": "timeOffset('month', datum.d, 3)",
+                "as": "d2"
+              },
+              {
+                "calculate": "utcFormat(datum.d, '%B %Y')",
+                "as": "qn"
+              }
+            ],
+            "mark": {
+              "type": "rect"
+            },
+            "encoding": {
+              "x": {
+                "field": "d",
+                "type": "temporal",
+                "axis": {
+                  "title": "",
+                  "format": "%Y",
+                  "tickCount": 6,
+                  "grid": false
+                }
+              },
+              "x2": {
+                "field": "d2"
+              },
+              "y": {
+                "field": "v",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Stricter minus easier, % of banks",
+                  "tickCount": 6,
+                  "format": "d"
+                },
+                "scale": {
+                  "zero": true,
+                  "nice": true
+                }
+              },
+              "y2": {
+                "datum": 0
+              },
+              "color": {
+                "condition": {
+                  "test": "datum.v > 0",
+                  "value": "#111827"
+                },
+                "value": "#b6bcc6"
+              },
+              "tooltip": [
+                {
+                  "field": "qn",
+                  "type": "nominal",
+                  "title": "Survey of"
+                },
+                {
+                  "field": "v",
+                  "type": "quantitative",
+                  "title": "Stricter minus easier, % of banks",
+                  "format": "+.0f"
+                }
+              ]
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.day == '2008-10-01'"
+              },
+              {
+                "calculate": "toNumber(datum.tighter_all_loans)*(1)",
+                "as": "v"
+              },
+              {
+                "calculate": "'October 2008: ' + replace(format(datum.v,'+.0f'),'-','−')",
+                "as": "lab"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "fontSize": 13,
+              "fontWeight": 600,
+              "color": "#111827",
+              "align": "right",
+              "dx": -6,
+              "dy": 4
+            },
+            "encoding": {
+              "x": {
+                "field": "d",
+                "type": "temporal",
+                "axis": {
+                  "title": "",
+                  "format": "%Y",
+                  "tickCount": 6,
+                  "grid": false
+                }
+              },
+              "y": {
+                "field": "v",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Stricter minus easier, % of banks",
+                  "tickCount": 6,
+                  "format": "d"
+                },
+                "scale": {
+                  "zero": true,
+                  "nice": true
+                }
+              },
+              "text": {
+                "field": "lab",
+                "type": "nominal"
+              }
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.day == '2020-07-01'"
+              },
+              {
+                "calculate": "toNumber(datum.tighter_all_loans)*(1)",
+                "as": "v"
+              },
+              {
+                "calculate": "'July 2020: ' + replace(format(datum.v,'+.0f'),'-','−')",
+                "as": "lab"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "fontSize": 13,
+              "fontWeight": 600,
+              "color": "#111827",
+              "align": "center",
+              "dx": 0,
+              "dy": -10
+            },
+            "encoding": {
+              "x": {
+                "field": "d",
+                "type": "temporal",
+                "axis": {
+                  "title": "",
+                  "format": "%Y",
+                  "tickCount": 6,
+                  "grid": false
+                }
+              },
+              "y": {
+                "field": "v",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Stricter minus easier, % of banks",
+                  "tickCount": 6,
+                  "format": "d"
+                },
+                "scale": {
+                  "zero": true,
+                  "nice": true
+                }
+              },
+              "text": {
+                "field": "lab",
+                "type": "nominal"
+              }
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.day == datum.last"
+              },
+              {
+                "calculate": "toNumber(datum.tighter_all_loans)*(1)",
+                "as": "v"
+              },
+              {
+                "calculate": "replace(format(datum.v,'+.0f'),'-','−')",
+                "as": "lab"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "fontSize": 13,
+              "fontWeight": 600,
+              "color": "#111827",
+              "align": "left",
+              "dx": 6
+            },
+            "encoding": {
+              "x": {
+                "field": "d",
+                "type": "temporal",
+                "axis": {
+                  "title": "",
+                  "format": "%Y",
+                  "tickCount": 6,
+                  "grid": false
+                }
+              },
+              "y": {
+                "field": "v",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Stricter minus easier, % of banks",
+                  "tickCount": 6,
+                  "format": "d"
+                },
+                "scale": {
+                  "zero": true,
+                  "nice": true
+                }
+              },
+              "text": {
+                "field": "lab",
+                "type": "nominal"
+              }
+            }
+          }
+        ]
+      }
+    }
+  ]
+}
