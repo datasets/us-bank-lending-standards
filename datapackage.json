@@ -1,7 +1,7 @@
 {
   "name": "us-bank-lending-standards",
   "title": "US Bank Lending Standards and Loan Demand, Quarterly",
-  "description": "US banks reported falling demand for loans in the October 2026 survey, the weakest since January 2024, and home loans fell most. How strict banks are and how much people want to borrow, from the Federal Reserve's survey, every quarter since 1990.",
+  "description": "US banks reported falling demand for loans in the October 2026 survey, the weakest since January 2024. Are banks getting stricter, and are people asking for more loans? The Federal Reserve's survey of loan officers, every quarter since 1990.",
   "keywords": [
     "SLOOS",
     "senior loan officer opinion survey",
@@ -63,6 +63,16 @@
             "description": "% of banks that made it harder to get all types of loan, weighted by how much banks have lent in each minus % that made it easier. Above zero: harder."
           },
           {
+            "name": "tighter_businesses",
+            "type": "number",
+            "description": "% of banks that made it harder to get all loans to businesses, weighted by how much banks have lent in each type minus % that made it easier. Above zero: harder."
+          },
+          {
+            "name": "tighter_households",
+            "type": "number",
+            "description": "% of banks that made it harder to get all loans to households, weighted by how much banks have lent in each type minus % that made it easier. Above zero: harder."
+          },
+          {
             "name": "tighter_large_firms",
             "type": "number",
             "description": "% of banks that made it harder to get business loans to large and medium-sized firms (yearly sales of $50 million or more) minus % that made it easier. Above zero: harder."
@@ -101,6 +111,16 @@
             "name": "demand_all_loans",
             "type": "number",
             "description": "% of banks that saw more demand for all types of loan, weighted by how much banks have lent in each minus % that saw less. Below zero: less demand."
+          },
+          {
+            "name": "demand_businesses",
+            "type": "number",
+            "description": "% of banks that saw more demand for all loans to businesses, weighted by how much banks have lent in each type minus % that saw less. Below zero: less demand."
+          },
+          {
+            "name": "demand_households",
+            "type": "number",
+            "description": "% of banks that saw more demand for all loans to households, weighted by how much banks have lent in each type minus % that saw less. Below zero: less demand."
           },
           {
             "name": "demand_large_firms",
@@ -356,7 +376,7 @@
     },
     {
       "name": "standards",
-      "title": "By October 2026 US banks had stopped making loans easier to get, after more than a year of loosening",
+      "title": "In October 2026 about as many US banks tightened lending rules as eased them, after more than a year of net easing",
       "description": "% of banks that became stricter minus % that eased, all types of loan, by survey since 1991. Dark bars: harder to borrow.",
       "resources": [
         "quarterly"
