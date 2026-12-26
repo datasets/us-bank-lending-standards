@@ -265,9 +265,9 @@
               "fontSize": 13,
               "fontWeight": 600,
               "color": "#111827",
-              "align": "center",
-              "dx": 0,
-              "dy": 14
+              "align": "right",
+              "dx": -4,
+              "dy": 2
             },
             "encoding": {
               "x": {
@@ -356,7 +356,7 @@
     },
     {
       "name": "standards",
-      "title": "US banks have stopped making loans easier to get, after more than a year of loosening",
+      "title": "By October 2026 US banks had stopped making loans easier to get, after more than a year of loosening",
       "description": "% of banks that became stricter minus % that eased, all types of loan, by survey since 1991. Dark bars: harder to borrow.",
       "resources": [
         "quarterly"

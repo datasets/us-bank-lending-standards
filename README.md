@@ -2,7 +2,7 @@ US banks saw demand for loans fall in the third quarter of 2026, the weakest rea
 
 ## What stands out
 
-- **Seven of eight measures of demand fell.** Only credit cards rose, to their highest since October 2022.
+- **Demand fell for six of the seven types of loan here.** Only credit cards rose, to their highest since October 2022.
 - **Banks have stopped easing.** For over a year more banks were loosening their rules than tightening them. In October 2026 the two were about even.
 - **Builders face the strictest banks.** For construction loans, those tightening outnumbered those easing by 16 points, the most since 2024.
 - **Banks clam up in a crisis.** The measure of strictness reached 87 in October 2008 and 78 in July 2020.
