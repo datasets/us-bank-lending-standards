@@ -3,7 +3,7 @@ US banks reported falling demand for loans in the October 2026 survey, the weake
 ## What stands out
 
 - **Demand fell for six of the seven types of loan here.** Only credit cards rose, to their highest since October 2022.
-- **Banks are getting stricter with businesses and easier with households.** Overall the two balanced in October 2026, after seven surveys in a row in which easing won.
+- **Banks are getting stricter with businesses and easier with households.** Overall the two balanced in October 2026, after more than a year in which easing won.
 - **Banks tightened most for builders.** For construction loans, those tightening outnumbered those easing by 16 points, the most since July 2024.
 - **Banks clam up in a crisis.** The measure of strictness reached 87 in October 2008 and 78 in July 2020.
 
